@@ -4,11 +4,16 @@ A comprehensive Android application for managing and administering quiz content 
 
 ## 📱 Features
 
-- **Quiz Category Management** - Upload and organize quiz categories
-- **Splash Screen** - Professional splash screen with smooth transitions
+- **Quiz Category Management** - Upload and organize quiz categories with name and image
+- **Splash Screen** - Professional splash screen with 2-second delay and smooth transitions to main activity
+- **Navigation Drawer** - Side navigation menu for easy access to app features
+- **Toolbar** - Modern toolbar with menu icon and status bar customization (Navy Blue theme)
 - **Material Design** - Modern UI following Material Design 3 guidelines
-- **Responsive Layout** - Optimized for various Android devices
+- **Responsive Layout** - Optimized for various Android devices using ConstraintLayout
 - **Edge-to-Edge Display** - Full-screen immersive experience support
+- **Image Picker** - Select category images from device gallery
+- **Category Form** - Input fields for category name and image upload
+- **Custom Status Bar** - Dynamic status bar color with light icon support for API 6.0+
 
 ## 🛠 Tech Stack
 
@@ -91,13 +96,36 @@ AdminQuizzz/
 ## 📱 Activities
 
 ### SplashScreenActivity
-The entry point of the application that displays a splash screen before launching the main interface.
+The entry point of the application that displays a professional splash screen. Features include:
+- **2-second delay** before transitioning to MainActivity
+- **Status bar customization** with Navy Blue color (API 6.0+)
+- **Light status bar icons** for better visibility on colored backgrounds
+- **Smooth navigation** transition using Intent and finish()
 
 ### MainActivity
-The primary activity that serves as the main hub of the application.
+The primary activity serving as the main hub of the application. Features include:
+- **Navigation Drawer** for accessing different sections
+- **Toolbar** with menu icon for drawer toggle
+- **Navy Blue theme** consistent with app branding
+- **Edge-to-Edge** display support for modern Android devices
 
 ### UploadCategoryActivity
-Allows administrators to upload and manage quiz categories.
+Allows administrators to upload and manage quiz categories. Features include:
+- **Image picker** - Select category images (120dp x 120dp display)
+- **Category name input** - EditText field for category naming
+- **Image preview** - Shows selected image with border styling
+- **Form submission** - Upload category data with validation
+- **Custom styling** - Themed input fields and image borders
+
+## 📦 Data Models
+
+### CatagoryModel
+Data model for quiz categories with the following properties:
+- **categoryName** (String) - Name of the quiz category
+- **categoryImage** (String) - URL or path to category image
+- **key** (String) - Unique identifier for the category
+- **Getters/Setters** - Full accessor methods for all properties
+- **Empty Constructor** - For Firebase/database serialization
 
 ## 🔧 Build Configuration
 
@@ -125,11 +153,45 @@ Run instrumented tests:
 ./gradlew connectedAndroidTest
 ```
 
-## 🔒 Privacy & Security
+## 🎯 Core Functionalities
 
-- Follows Android security best practices
-- Implements proper data extraction rules
-- Backup rules configured for data security
+### 1. Splash Screen Navigation
+- Automatic transition from SplashScreenActivity to MainActivity after 2 seconds
+- Custom status bar color (Navy Blue) for branding consistency
+- Light status bar icons for enhanced visibility
+
+### 2. Category Management System
+- **Add Category** - Create new quiz categories with name and image
+- **Image Upload** - Select and preview category images
+- **Data Validation** - Ensure required fields are filled before submission
+- **Database Integration** - Store categories (Firebase-ready model)
+
+### 3. User Interface Components
+- **Navigation Drawer** - Access to multiple menu options
+- **Toolbar with Menu Icon** - Drawer toggle functionality
+- **EditText Fields** - Input for category information
+- **ImageView** - Display selected category images
+- **ConstraintLayout** - Responsive design that adapts to different screen sizes
+
+### 4. Material Design Implementation
+- Navy Blue color theme throughout the app
+- Material 3 components and styling
+- Proper spacing and padding for content
+- Dark mode support with separate theme files
+
+## 🔗 Architecture Overview
+
+```
+SplashScreenActivity
+    ↓ (2 second delay)
+MainActivity (with Navigation Drawer)
+    ├─ Navigation Menu
+    └─ Upload Category Section
+        └─ UploadCategoryActivity
+            ├─ Image Picker
+            ├─ Category Form (name input)
+            └─ CatagoryModel (data storage)
+```
 
 ## 📝 Development Guidelines
 
